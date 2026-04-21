@@ -1,0 +1,116 @@
+{
+  "info": {
+    "_postman_id": "fa4b4ed9-90f9-45e3-a00d-98c2d710d433",
+    "name": "PROJETO 4 QA",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Main.Kits",
+      "item": [
+        {
+          "name": "Adicionar itens ao kit",
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productsList\": [\n    { \"id\": 1, \"quantity\": 1 },\n    { \"id\": 2, \"quantity\": 2 }\n  ]\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/kits/:id/products",
+              "host": ["{{base_url}}"],
+              "path": ["api","v1","kits",":id","products"]
+            }
+          }
+        },
+        {
+          "name": "Alterar o kit",
+          "request": {
+            "method": "PUT",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Meu kit modificado\",\n  \"productsList\": [\n    { \"id\": 1, \"quantity\": 4 },\n    { \"id\": 5, \"quantity\": 2 }\n  ]\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/kits/:id",
+              "host": ["{{base_url}}"],
+              "path": ["api","v1","kits",":id"]
+            }
+          }
+        },
+        {
+          "name": "Criar um kit",
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Meu kit\",\n  \"cardId\": 1\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/kits",
+              "host": ["{{base_url}}"],
+              "path": ["api","v1","kits"]
+            }
+          }
+        },
+        {
+          "name": "Excluir o kit",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}/api/v1/kits/:id",
+              "host": ["{{base_url}}"],
+              "path": ["api","v1","kits",":id"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Main.Products",
+      "item": [
+        {
+          "name": "Mudança de preço",
+          "request": {
+            "method": "PUT",
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"price\": 175 }",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/products/:id",
+              "host": ["{{base_url}}"],
+              "path": ["api","v1","products",":id"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Main.Orders",
+      "item": [
+        {
+          "name": "Receber pedidos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/orders",
+              "host": ["{{base_url}}"],
+              "path": ["api","v1","orders"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
